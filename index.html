@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python 433 Exam Trainer</title>
+  <meta name="description" content="Practice and exam simulator for the Python 433 end of course exam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="homeLink">
+      <span class="logo">&gt;_</span>
+      <span>Python 433 <b>Exam Trainer</b></span>
+    </div>
+    <div class="top-right">
+      <span id="timer" class="timer hidden"></span>
+      <button id="themeBtn" class="icon-btn" title="Light / dark mode" aria-label="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button id="modalNo" class="btn ghost">Cancel</button>
+        <button id="modalYes" class="btn primary">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">Prepared by Eng. Mohamed Ghazy · Python 433 · PCEP-30-02 practice</footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
