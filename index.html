@@ -3,40 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python 433 Exam Trainer</title>
-  <meta name="description" content="Practice and exam simulator for the Python 433 end of course exam.">
+  <title>Python 433 Hub</title>
+  <meta name="description" content="Python 433 course hub: course book, lessons, Logiscool exam practice and PCEP-30-02 exam simulator.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" id="homeLink">
-      <span class="logo">&gt;_</span>
-      <span>Python 433 <b>Exam Trainer</b></span>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">py</span>
+      <span class="brand-text"><b>Python 433</b><small>Course hub</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button"><span aria-hidden="true">◐</span><span id="themeLabel">Dark mode</span></button>
+      <div class="side-credit" id="credit"></div>
     </div>
-    <div class="top-right">
-      <span id="timer" class="timer hidden"></span>
-      <button id="themeBtn" class="icon-btn" title="Light / dark mode" aria-label="Toggle theme">🌓</button>
-    </div>
+  </aside>
+
+  <header class="mobile-bar">
+    <a class="brand" href="#/"><span class="brand-mark">py</span><b>Python 433</b></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
   </header>
 
-  <main id="app"></main>
+  <main class="main" id="app"></main>
 
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
+      <h3 id="modalTitle"></h3>
       <p id="modalText"></p>
       <div class="modal-actions">
-        <button id="modalNo" class="btn ghost">Cancel</button>
-        <button id="modalYes" class="btn primary">Yes</button>
+        <button id="modalNo" class="btn ghost" type="button">Cancel</button>
+        <button id="modalYes" class="btn primary" type="button">Yes</button>
       </div>
     </div>
   </div>
 
-  <footer class="footer">Prepared by Eng. Mohamed Ghazy · Python 433 · PCEP-30-02 practice</footer>
-
-  <script src="questions.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="data/content.js"></script>
+  <script src="data/logiscool.js"></script>
+  <script src="data/pcep.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
