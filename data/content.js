@@ -15,6 +15,8 @@ window.SITE = {
 
   // course = the heading the book appears under on the Course Book page
   coursebook: [
+    { course: "Python 433", title: "Python 433 Course Book: Sessions 1-12", file: "coursebook/Python_433_Course_Book_Sessions_1-12.pdf",
+      desc: "One chapter per session: explanations, code with real outputs, PCEP exam tips, practice tasks, Check yourself questions, cheat sheet and answer key." },
     { course: "Python 433", title: "The Python Exception Family Tree", file: "coursebook/Python_Exception_Tree.pdf",
       desc: "One-page handout: the exception hierarchy with examples and the exam rules (Lessons 9 & 11)." },
 
@@ -24,6 +26,8 @@ window.SITE = {
       desc: "What tuples are, how they differ from lists, creating, indexing and slicing tuples." },
     { course: "Python 432", title: "Advanced Course Book, Part 2: Tuples in depth", file: "coursebook/Python_432_Advanced_Coursebook_2.pdf",
       desc: "Immutability, best practices, common mistakes, how tuples work behind the scenes, cheat sheet and glossary." },
+    { course: "Python 432", title: "Advanced Course Book, Part 3: Answer Key", file: "coursebook/Python_432_Advanced_Coursebook_3_Answer_Key.pdf",
+      desc: "Answers to the Session 10 final assessment (multiple choice, true/false, short answers, coding problems), plus files and CSV notes." },
 
     { course: "Python 431", title: "Python 431 Course Book", file: "coursebook/Python_431_Course_Book.pdf",
       desc: "Sessions 1-10: print and input, variables, conditions, loops, lists, projects (Hangman, Tic-Tac-Toe) and a full question bank." }
