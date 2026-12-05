@@ -30,7 +30,7 @@ window.SITE = {
     { n: 9,  title: "Exceptions 2: Dungeon Battle under attack", topics: ["exception tree", "order of except", "raise", "propagation", "SystemExit"], file: "lessons/Lesson_09.py", block: 4 },
     { n: 10, title: "Strings and lists in depth: Secret Agent", topics: ["escaping", "slicing with steps", "immutability", "copying lists", "sort() vs sorted()"], file: "lessons/Lesson_10.py", block: 3 },
     { n: 11, title: "Files and CSV: Movie Data", topics: ["file modes", "with", "FileNotFoundError", "csv module"], file: "lessons/Lesson_11.py", block: 4,
-      extra: { label: "Lesson files (zip)", url: "https://lsc.io/592261cc" } },
+      extra: { label: "Lesson files: deniro.csv, names.txt, ages.txt, poem.txt (zip)", url: "lessons/Lesson_11_files.zip" } },
     { n: 12, title: "Python Detective: fundamentals and recursion", topics: ["keywords", "PEP 8", "// and % with negatives", "float accuracy", "recursion"], file: "lessons/Lesson_12.py", block: 1 }
   ]
 };
