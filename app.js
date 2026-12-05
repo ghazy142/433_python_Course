@@ -112,7 +112,11 @@
     renderNav(page);
     window.scrollTo(0, 0);
     if (page === "coursebook") return parts[1] !== undefined ? pageDoc(Number(parts[1])) : pageCoursebook();
-    if (page === "lessons") return parts[1] ? pageLesson(Number(parts[1])) : pageLessons();
+    if (page === "lessons") {
+      // #/lessons, #/lessons/431, #/lessons/431/5 (old links #/lessons/5 = course 433)
+      if (COURSES.includes(parts[1])) return parts[2] ? pageLesson(parts[1], Number(parts[2])) : pageLessons(parts[1]);
+      return parts[1] ? pageLesson("433", Number(parts[1])) : pageLessons();
+    }
     if (page === "logiscool") return pageExamHub("logiscool");
     if (page === "selftest") return pageExamHub("selftest");
     if (page === "pcep") return pagePcep();
@@ -180,7 +184,7 @@
       <div class="grid three">
         ${card("#/pcep", "award", "PCEP Exam Center", `Full PCEP-30-02 mock exams (30 items, 40 minutes), practice by block and a ${PCEP.length}-question bank with explanations.`, "featured")}
         ${card("#/coursebook", "book", "Course Book", "The course book and handouts for the sessions we've covered, as PDFs.")}
-        ${card("#/lessons", "code", "Lessons", `All ${SITE.lessons.length} lessons with the full solution code to read, copy or download.`)}
+        ${card("#/lessons", "code", "Lessons", `All ${SITE.lessons.length} lessons of 431, 432 and 433 with the full solution code to read, copy or download.`)}
         ${card("#/logiscool", "exam", "Logiscool Exam", "The 35 questions of the end of course exam: train with explanations or take the 60-minute simulation.")}
         ${card("#/selftest", "target", "Self-Test", "The same exam with new code and numbers. Test yourself and see your score.")}
       </div>`;
@@ -233,29 +237,39 @@
   }
 
   // ================================================================ LESSONS
-  function pageLessons() {
+  const COURSES = ["431", "432", "433"];
+  const COURSE_NAMES = { "431": "Python 431 · Basics", "432": "Python 432 · Intermediate", "433": "Python 433 · PCEP" };
+  function pageLessons(course) {
+    if (!COURSES.includes(course)) course = store.get("lesson_course", "433");
+    if (!COURSES.includes(course)) course = "433";
+    store.set("lesson_course", course);
+    const list = SITE.lessons.filter(l => (l.course || "433") === course);
     app.innerHTML = `
       <div class="page-head"><div class="eyebrow">Review</div><h1>Lessons</h1>
-        <p class="lead">Every lesson we've done, with the full solution code. Read it, copy it into PyCharm, or download the file.</p></div>
-      <div class="grid three">${SITE.lessons.map(l => `
+        <p class="lead">Every lesson of Python 431, 432 and 433, with the full solution code. Read it, copy it into PyCharm, or download the file.</p></div>
+      <div class="tabs" role="tablist">${COURSES.map(c => `
+        <a role="tab" class="tab${c === course ? " on" : ""}" aria-selected="${c === course}" href="#/lessons/${c}">
+          <b>${c}</b><span>${SITE.lessons.filter(l => (l.course || "433") === c).length} lessons</span></a>`).join("")}</div>
+      <h2 class="tab-title">${COURSE_NAMES[course]}</h2>
+      <div class="grid three">${list.map(l => `
         <div class="card lesson-card">
           <div class="lesson-num">LESSON ${String(l.n).padStart(2, "0")}</div>
           <h3>${esc(l.title)}</h3>
           <div class="chips">${l.topics.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           <div class="row">
-            <a class="btn primary sm" href="#/lessons/${l.n}">View code</a>
+            <a class="btn primary sm" href="#/lessons/${course}/${l.n}">View code</a>
             <a class="btn ghost sm" href="${esc(l.file)}" download>Download</a>
           </div>
         </div>`).join("")}</div>`;
   }
-  function pageLesson(n) {
-    const l = SITE.lessons.find(x => x.n === n);
-    if (!l) return pageLessons();
+  function pageLesson(course, n) {
+    const l = SITE.lessons.find(x => (x.course || "433") === course && x.n === n);
+    if (!l) return pageLessons(course);
     renderNav("lessons");
-    const b = BLOCKS[l.block];
+    const b = course === "433" ? BLOCKS[l.block] : null;
     app.innerHTML = `
-      <div class="row" style="margin-bottom:14px"><a class="btn ghost sm" href="#/lessons">← All lessons</a></div>
-      <div class="page-head"><div class="eyebrow">Lesson ${l.n}</div><h1>${esc(l.title)}</h1>
+      <div class="row" style="margin-bottom:14px"><a class="btn ghost sm" href="#/lessons/${course}">← All ${course} lessons</a></div>
+      <div class="page-head"><div class="eyebrow">Python ${course} · Lesson ${l.n}</div><h1>${esc(l.title)}</h1>
         <div class="chips" style="margin-top:12px">${l.topics.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
       <div class="row" style="margin-bottom:14px">
         <button class="btn ghost sm" id="copyBtn">Copy code</button>
