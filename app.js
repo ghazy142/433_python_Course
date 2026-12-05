@@ -185,7 +185,7 @@
         ${card("#/pcep", "award", "PCEP Exam Center", `Full PCEP-30-02 mock exams (30 items, 40 minutes), practice by block and a ${PCEP.length}-question bank with explanations.`, "featured")}
         ${card("#/coursebook", "book", "Course Book", "The course book and handouts for the sessions we've covered, as PDFs.")}
         ${card("#/lessons", "code", "Lessons", `All ${SITE.lessons.length} lessons of 431, 432 and 433 with the full solution code to read, copy or download.`)}
-        ${card("#/logiscool", "exam", "Logiscool Exam", "The 35 questions of the end of course exam: train with explanations or take the 60-minute simulation.")}
+        ${card("#/logiscool", "exam", "Logiscool Exam", "35 practice questions on the same ideas as the end of course exam: train with explanations or take the 60-minute simulation.")}
         ${card("#/selftest", "target", "Self-Test", "The same exam with new code and numbers. Test yourself and see your score.")}
       </div>`;
     document.getElementById("saveName").addEventListener("click", () => {
@@ -297,10 +297,10 @@
     const bank = isL ? LGS : SELF;
     const best = m => store.get(`best_${kind}_${m}`, null);
     app.innerHTML = `
-      <div class="page-head"><div class="eyebrow">${isL ? "Logiscool end of course exam" : "Test yourself"}</div>
+      <div class="page-head"><div class="eyebrow">${isL ? "Practice for the end of course exam" : "Test yourself"}</div>
         <h1>${isL ? "Logiscool Exam" : "Self-Test"}</h1>
-        <p class="lead">${isL ? "The 35 questions from our end of course exam, with the correct answers and explanations." :
-          "The same exam with new code and new numbers. The questions test the same ideas, so you can't just remember the answers."}
+        <p class="lead">${isL ? "35 practice questions that test the same ideas as our end of course exam, with the correct answers and explanations. The questions in the real exam are different, so understand each answer, don't memorise it." :
+          "Another version with new code and new numbers. It tests the same ideas, so it shows whether you really understand them."}
           You need 70% to pass.</p></div>
       <div class="grid two">
         <div class="card mode-card">
