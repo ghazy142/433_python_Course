@@ -413,3 +413,14 @@ body.exam-mode .main { margin: 0; padding: 0; max-width: none; }
   .xtimer { font-size: 14px; padding: 5px 9px; }
   .xbody { padding: 20px 14px 120px; }
 }
+
+/* ---------- course tabs (Lessons) ---------- */
+.tabs { display: flex; gap: 8px; margin: 4px 0 18px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; width: fit-content; max-width: 100%; }
+.tab { display: flex; flex-direction: column; align-items: flex-start; padding: 8px 18px; border-radius: 10px; text-decoration: none; color: inherit; opacity: .75; transition: background .15s, opacity .15s; }
+.tab b { font-family: "Sora", sans-serif; font-size: 18px; line-height: 1.2; }
+.tab span { font-size: 12px; opacity: .8; }
+.tab:hover { opacity: 1; background: rgba(55,118,171,.08); }
+.tab.on { opacity: 1; background: #2b5b84; color: #fff; }
+.tab.on b { color: #ffd43b; }
+.tab-title { margin: 0 0 14px; font-size: 18px; }
+@media (max-width: 600px) { .tabs { width: 100%; } .tab { flex: 1; padding: 8px 10px; align-items: center; } }
