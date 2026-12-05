@@ -194,8 +194,10 @@
     const list = SITE.coursebook || [];
     app.innerHTML = `
       <div class="page-head"><div class="eyebrow">Read</div><h1>Course Book</h1>
-        <p class="lead">The course book and handouts for the sessions we've covered. Open them here or download them.</p></div>
-      ${list.length ? `<div class="grid two">${list.map((d, i) => `
+        <p class="lead">The course books for Python 431, 432 and 433. Open them here or download them.</p></div>
+      ${list.length ? groupCourses(list).map(([course, docs]) => `
+        <h2 style="margin:26px 0 14px">${esc(course)}</h2>
+        <div class="grid two">${docs.map(({ d, i }) => `
         <div class="card doc-card">
           <div class="doc-ico">PDF</div>
           <div style="flex:1">
@@ -203,8 +205,17 @@
             <p class="muted small" style="margin:4px 0 12px">${esc(d.desc || "")}</p>
             <div class="row"><a class="btn primary sm" href="#/coursebook/${i}">Open</a><a class="btn ghost sm" href="${esc(d.file)}" download>Download</a></div>
           </div>
-        </div>`).join("")}</div>`
+        </div>`).join("")}</div>`).join("")
       : `<div class="card empty"><div class="big">📚</div><h3>Coming soon</h3><p>Your trainer will upload the course book here.</p></div>`}`;
+  }
+  function groupCourses(list) {
+    const groups = new Map();
+    list.forEach((d, i) => {
+      const c = d.course || "Course book";
+      if (!groups.has(c)) groups.set(c, []);
+      groups.get(c).push({ d, i });
+    });
+    return Array.from(groups.entries());
   }
   function pageDoc(i) {
     const d = (SITE.coursebook || [])[i];

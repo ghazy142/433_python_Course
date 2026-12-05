@@ -2,7 +2,7 @@
 //  SITE CONTENT - edit this file to add course book PDFs and lessons
 // =====================================================================
 //  Course book: put the PDF in the "coursebook" folder, then add a line:
-//    { title: "Session 13 - ...", file: "coursebook/your-file.pdf", desc: "Short description" },
+//    { course: "Python 433", title: "Session 13 - ...", file: "coursebook/your-file.pdf", desc: "Short description" },
 //
 //  Lessons: put the file in the "lessons" folder, then add a line:
 //    { n: 13, title: "...", topics: ["...", "..."], file: "lessons/Lesson_13.py", block: 2 },
@@ -13,9 +13,20 @@ window.SITE = {
   courseTitle: "Python 433",
   trainer: "Eng. Mohamed Ghazy",
 
+  // course = the heading the book appears under on the Course Book page
   coursebook: [
-    { title: "The Python Exception Family Tree", file: "coursebook/Python_Exception_Tree.pdf",
-      desc: "One-page handout: the exception hierarchy with examples and the exam rules (Lessons 9 & 11)." }
+    { course: "Python 433", title: "The Python Exception Family Tree", file: "coursebook/Python_Exception_Tree.pdf",
+      desc: "One-page handout: the exception hierarchy with examples and the exam rules (Lessons 9 & 11)." },
+
+    { course: "Python 432", title: "Python Programming Course Book: Sessions 1-9", file: "coursebook/Python_432_Course_Book_Sessions_1-9.pdf",
+      desc: "Functions, recursion, yield, list comprehensions, modules and packages, number systems: explanations, examples and tasks." },
+    { course: "Python 432", title: "Advanced Course Book, Part 1: Tuples (Session 10)", file: "coursebook/Python_432_Advanced_Coursebook_1.pdf",
+      desc: "What tuples are, how they differ from lists, creating, indexing and slicing tuples." },
+    { course: "Python 432", title: "Advanced Course Book, Part 2: Tuples in depth", file: "coursebook/Python_432_Advanced_Coursebook_2.pdf",
+      desc: "Immutability, best practices, common mistakes, how tuples work behind the scenes, cheat sheet and glossary." },
+
+    { course: "Python 431", title: "Python 431 Course Book", file: "coursebook/Python_431_Course_Book.pdf",
+      desc: "Sessions 1-10: print and input, variables, conditions, loops, lists, projects (Hangman, Tic-Tac-Toe) and a full question bank." }
   ],
 
   lessons: [
