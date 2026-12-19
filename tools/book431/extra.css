@@ -1,0 +1,79 @@
+
+/* ---- Python 431 book: shorter, brighter ---- */
+.b431 { font-size: 10pt; line-height: 1.5; }
+.b431 .shead { padding: 14px 18px; margin-bottom: 12px; border-radius: 16px; }
+.b431 .shead h1 { font-size: 20pt; }
+.b431 .snum { background: var(--acc, var(--yellow)); min-width: 58px; font-size: 24pt; border-radius: 14px; }
+.b431 .shead::after { background: radial-gradient(circle, color-mix(in srgb, var(--acc, #ffd43b) 45%, transparent), transparent 70%); }
+.b431 .sblock { color: var(--acc, var(--yellow)); text-transform: none; letter-spacing: .02em; font-size: 9pt; font-family: "DejaVu Sans Mono", monospace; font-weight: 600; }
+.b431 .lead { font-size: 11pt; margin-bottom: 10px; }
+.b431 h2 { font-size: 12.5pt; margin: 14px 0 6px; border-bottom: 0; padding-bottom: 0; display: flex; align-items: center; gap: 8px; }
+.b431 .session h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc, var(--yellow)); flex: none; }
+.b431 .ex { margin: 6px 0 10px; }
+.b431 pre.code { font-size: 8.5pt; padding: 8px 12px; border-left-color: var(--blue2); }
+.b431 .out { padding: 5px 12px 7px; }
+.b431 .out pre { font-size: 8.5pt; }
+.b431 .call { padding: 7px 12px; margin: 8px 0; font-size: 9.5pt; }
+.b431 table.tbl { margin: 6px 0 10px; font-size: 9pt; }
+
+.goals { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 0 0 8px; }
+.glbl { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--ink2); margin-right: 4px; }
+.goal { font-size: 8.4pt; background: #f2f4f8; border: 1px solid #e3e7ee; border-radius: 999px; padding: 2px 10px; }
+.goal code { background: none; padding: 0; }
+
+.b431 .tasks { margin: 12px 0 8px; padding: 9px 14px; border-left: 5px solid #3fa35b; }
+.b431 .tasks ul { margin: 4px 0 0; }
+
+.check { margin-top: 10px; border: 2px dashed #d5dbe5; border-radius: 14px; padding: 10px 12px 12px; break-inside: avoid; }
+.chead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.chead b { font-size: 11.5pt; color: var(--navy); }
+.chead span { font-size: 8.5pt; color: var(--ink2); }
+.b431 .pqs { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.b431 .pqs.n4 { grid-template-columns: repeat(2, 1fr); }
+.b431 .pq pre.code { font-size: 7.9pt; padding: 7px 8px 7px 32px; }
+.b431 .pqn { background: var(--acc, var(--yellow)); left: 7px; top: 7px; }
+.b431 .pq .line { padding: 4px 10px 14px; font-size: 7.8pt; }
+
+/* intro + contents on one page */
+.b431 .intro .howgrid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.b431 .how { padding: 10px 11px; }
+.b431 .how p { font-size: 8.4pt; }
+.toch { margin-top: 16px !important; }
+.b431 .toc { columns: 2; column-gap: 14px; }
+.b431 .tocr { break-inside: avoid; padding: 6px 2px; gap: 9px; }
+.b431 .tn { width: 30px; height: 30px; line-height: 30px; font-size: 10pt; background: var(--acc, #e8eef6); color: var(--navy); }
+.b431 .tocr.extra .tn { background: #e8eef6; color: var(--blue); }
+.b431 .tt { font-size: 10pt; display: flex; flex-direction: column; line-height: 1.25; }
+.b431 .tt small { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; color: var(--ink2); font-weight: 400; }
+.b431 .tp { width: 22px; }
+.b431 .intro section.toc { page-break-before: auto; }
+
+/* cheat sheet */
+.b431 .cheat .shead { padding: 11px 16px; margin-bottom: 8px; }
+.b431 .cheat h3 { margin: 6px 0 3px; font-size: 9.5pt; color: var(--blue); }
+.b431 .cheat .tbl.compact { font-size: 7.8pt; margin: 2px 0 6px; }
+.b431 .cheat .tbl.compact td { padding: 2px 7px; }
+.b431 .cheat pre.plain.mini { font-size: 7.4pt; padding: 6px 9px; margin: 3px 0 5px; }
+.tiny { font-size: 7.8pt; color: var(--ink2); }
+.b431 .akcols { columns: 3; column-gap: 12px; }
+.b431 .aks { padding: 7px 10px; margin-bottom: 9px; }
+.b431 .aks h3 { font-size: 8.6pt; }
+.b431 .akr pre { font-size: 7.8pt; }
+
+/* cover */
+.cv-dots { display: flex; gap: 8px; margin-top: 10mm; position: relative; z-index: 1; }
+.cv-dots i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+.cover .cv-mid { margin-top: 40mm; }
+
+/* ---- denser layout: code and output side by side, sessions flow on ---- */
+.b431 section.session { page-break-before: auto; margin-top: 22px; }
+.b431 #s1 { page-break-before: always; margin-top: 0; }
+.b431 .shead { break-after: avoid; }
+.b431 .goals, .b431 .lead { break-after: avoid; }
+.b431 .ex { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.b431 .ex > :only-child { grid-column: 1 / -1; }
+.b431 .ex .out { border-left: 4px solid var(--yellow); display: flex; flex-direction: column; }
+.b431 .ex pre.code { height: 100%; }
+.b431 h2 { margin-top: 12px; }
+.b431 p { margin-bottom: 6px; }
+.b431 .shead { break-inside: avoid; page-break-inside: avoid; }
