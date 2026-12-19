@@ -20,14 +20,8 @@ window.SITE = {
       desc: "Functions, recursion, math and random, generators, matrices, list comprehensions, modules and dates, and the Sudoku solver." },
     { course: "Python 432", title: "Python 432 Course Book, Part 2: Sessions 9-16", file: "coursebook/Python_432_Course_Book_Part_2_Sessions_9-16.pdf",
       desc: "Number systems and bitwise operators, tuples, text files, CSV and pandas, data cleaning, and the Space fight game with pygame." },
-    { course: "Python 432", title: "Python Programming Course Book: Sessions 1-9", file: "coursebook/Python_432_Course_Book_Sessions_1-9.pdf",
-      desc: "Functions, recursion, yield, list comprehensions, modules and packages, number systems: explanations, examples and tasks." },
-    { course: "Python 432", title: "Advanced Course Book, Part 1: Tuples (Session 10)", file: "coursebook/Python_432_Advanced_Coursebook_1.pdf",
-      desc: "What tuples are, how they differ from lists, creating, indexing and slicing tuples." },
-    { course: "Python 432", title: "Advanced Course Book, Part 2: Tuples in depth", file: "coursebook/Python_432_Advanced_Coursebook_2.pdf",
-      desc: "Immutability, best practices, common mistakes, how tuples work behind the scenes, cheat sheet and glossary." },
-    { course: "Python 432", title: "Advanced Course Book, Part 3: Answer Key", file: "coursebook/Python_432_Advanced_Coursebook_3_Answer_Key.pdf",
-      desc: "Answers to the Session 10 final assessment (multiple choice, true/false, short answers, coding problems), plus files and CSV notes." },
+    { course: "Python 432", title: "Extra reading: Tuples in depth", file: "coursebook/Python_432_Advanced_Coursebook_2.pdf",
+      desc: "Optional, for students who want to go deeper: immutability, best practices, 14 common mistakes, how tuples work behind the scenes, cheat sheet and glossary." },
 
     { course: "Python 431", title: "Python 431 Course Book: Sessions 1-16", file: "coursebook/Python_431_Course_Book_Sessions_1-16.pdf",
       desc: "Short chapters for every session: print and input, variables, decisions, loops, lists and the projects, with real outputs, tasks, quick checks and a cheat sheet." }
