@@ -359,7 +359,7 @@ print(decades)
 - Task 2-3: `read_file()` with `FileNotFoundError`, then count a letter.
 - Task 4: the shopping list and `remove_item()`.
 - Task 5: combine names.txt and ages.txt, find the oldest person.
-- Task 6-8: the De Niro movies CSV: best, worst, average, movies per decade. (Download the lesson files from the Lessons page.)
+- Task 6-8: the De Niro movies CSV: best, worst, average, movies per decade. (Your trainer shares the lesson files in class.)
 
 ```predict
 print("a,b,,c".split(","))

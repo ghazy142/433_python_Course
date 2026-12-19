@@ -141,7 +141,7 @@ def render_session(s):
                 out.append(f'<div class="learn"><div class="lbl">In this session you will learn to</div><ul>{lis}</ul></div>')
             else:
                 out.append(f'<div class="tasks"><div class="lbl">Practise: lesson {s["n"]} tasks</div>'
-                           f'<ul>{lis}</ul><div class="hint">The full solution code is on the website: Lessons → 433 → Lesson {s["n"]}.</div></div>')
+                           f'<ul>{lis}</ul></div>')
             continue
         m = re.match(r"!(tip|exam|warn) (.*)", ln)
         if m:
@@ -298,7 +298,7 @@ def build():
 <div class="how"><div class="hi">1</div><b>Read and run</b><p>Every example shows its real output. Type the code into PyCharm and change it: that is how you really learn.</p></div>
 <div class="how"><div class="hi">2</div><b>Look for the boxes</b><p><span class="tag exam">PCEP exam tip</span> marks a classic exam trap. <span class="tag warn">Watch out</span> marks a common mistake. <span class="tag tip">Tip</span> adds something useful.</p></div>
 <div class="how"><div class="hi">3</div><b>Check yourself</b><p>Each chapter ends with “predict the output” questions, just like the exam. Answer them on paper, then use the answer key.</p></div>
-<div class="how"><div class="hi">4</div><b>Practise online</b><p>The course website has the lesson code, the Logiscool exam, a self-test and a full PCEP exam simulation.</p></div>
+<div class="how"><div class="hi">4</div><b>Practise online</b><p>The course website has the course books, Logiscool exam practice, a self-test and a full PCEP exam simulation.</p></div>
 </div>
 <h2>The PCEP-30-02 exam at a glance</h2>
 <table class="tbl"><thead><tr><th>Block</th><th>Topic</th><th>Items</th><th>Sessions in this book</th></tr></thead><tbody>

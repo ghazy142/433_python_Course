@@ -50,7 +50,6 @@
   const NAV = [
     { id: "", label: "Home", icon: "home" },
     { id: "coursebook", label: "Course Book", icon: "book" },
-    { id: "lessons", label: "Lessons", icon: "code" },
     { sep: true },
     { id: "logiscool", label: "Logiscool Exam", icon: "exam" },
     { id: "selftest", label: "Self-Test", icon: "target" },
@@ -112,11 +111,6 @@
     renderNav(page);
     window.scrollTo(0, 0);
     if (page === "coursebook") return parts[1] !== undefined ? pageDoc(Number(parts[1])) : pageCoursebook();
-    if (page === "lessons") {
-      // #/lessons, #/lessons/431, #/lessons/431/5 (old links #/lessons/5 = course 433)
-      if (COURSES.includes(parts[1])) return parts[2] ? pageLesson(parts[1], Number(parts[2])) : pageLessons(parts[1]);
-      return parts[1] ? pageLesson("433", Number(parts[1])) : pageLessons();
-    }
     if (page === "logiscool") return pageExamHub("logiscool");
     if (page === "selftest") return pageExamHub("selftest");
     if (page === "pcep") return pagePcep();
@@ -150,10 +144,10 @@
       <section class="hero">
         <div class="eyebrow" style="color:var(--yellow)">${esc(SITE.courseTitle)} · ${esc(SITE.trainer)}</div>
         <h1>${name ? `Welcome back, <em>${esc(name)}</em>.` : `Everything you need to <em>pass</em> the Python exams.`}</h1>
-        <p>Read the course book, review every lesson, and train for the Logiscool exam and the PCEP-30-02 certification until you're ready.</p>
+        <p>Read the course book and train for the Logiscool exam and the PCEP-30-02 certification until you're ready.</p>
         <div class="row">
           <a class="btn cta lg" href="#/pcep">Start PCEP training</a>
-          <a class="btn ghost lg" href="#/lessons" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">Browse lessons</a>
+          <a class="btn ghost lg" href="#/coursebook" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">Read the course book</a>
         </div>
         <div class="code-deco"><b>while</b> not ready:
     practise()
@@ -181,10 +175,9 @@
         </div>
       </div>
 
-      <div class="grid three">
+      <div class="grid two home-cards">
         ${card("#/pcep", "award", "PCEP Exam Center", `Full PCEP-30-02 mock exams (30 items, 40 minutes), practice by block and a ${PCEP.length}-question bank with explanations.`, "featured")}
         ${card("#/coursebook", "book", "Course Book", "The course book and handouts for the sessions we've covered, as PDFs.")}
-        ${card("#/lessons", "code", "Lessons", `All ${SITE.lessons.length} lessons of 431, 432 and 433 with the full solution code to read, copy or download.`)}
         ${card("#/logiscool", "exam", "Logiscool Exam", "35 practice questions on the same ideas as the end of course exam: train with explanations or take the 60-minute simulation.")}
         ${card("#/selftest", "target", "Self-Test", "The same exam with new code and numbers. Test yourself and see your score.")}
       </div>`;
@@ -234,61 +227,6 @@
       </div>
       <iframe class="viewer" src="${esc(d.file)}" title="${esc(d.title)}"></iframe>
       <p class="muted small" style="margin-top:8px">If the PDF doesn't show on your phone, use “Open in new tab”.</p>`;
-  }
-
-  // ================================================================ LESSONS
-  const COURSES = ["431", "432", "433"];
-  const COURSE_NAMES = { "431": "Python 431 · Basics", "432": "Python 432 · Intermediate", "433": "Python 433 · PCEP" };
-  function pageLessons(course) {
-    if (!COURSES.includes(course)) course = store.get("lesson_course", "433");
-    if (!COURSES.includes(course)) course = "433";
-    store.set("lesson_course", course);
-    const list = SITE.lessons.filter(l => (l.course || "433") === course);
-    app.innerHTML = `
-      <div class="page-head"><div class="eyebrow">Review</div><h1>Lessons</h1>
-        <p class="lead">Every lesson of Python 431, 432 and 433, with the full solution code. Read it, copy it into PyCharm, or download the file.</p></div>
-      <div class="tabs" role="tablist">${COURSES.map(c => `
-        <a role="tab" class="tab${c === course ? " on" : ""}" aria-selected="${c === course}" href="#/lessons/${c}">
-          <b>${c}</b><span>${SITE.lessons.filter(l => (l.course || "433") === c).length} lessons</span></a>`).join("")}</div>
-      <h2 class="tab-title">${COURSE_NAMES[course]}</h2>
-      <div class="grid three">${list.map(l => `
-        <div class="card lesson-card">
-          <div class="lesson-num">LESSON ${String(l.n).padStart(2, "0")}</div>
-          <h3>${esc(l.title)}</h3>
-          <div class="chips">${l.topics.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-          <div class="row">
-            <a class="btn primary sm" href="#/lessons/${course}/${l.n}">View code</a>
-            <a class="btn ghost sm" href="${esc(l.file)}" download>Download</a>
-          </div>
-        </div>`).join("")}</div>`;
-  }
-  function pageLesson(course, n) {
-    const l = SITE.lessons.find(x => (x.course || "433") === course && x.n === n);
-    if (!l) return pageLessons(course);
-    renderNav("lessons");
-    const b = course === "433" ? BLOCKS[l.block] : null;
-    app.innerHTML = `
-      <div class="row" style="margin-bottom:14px"><a class="btn ghost sm" href="#/lessons/${course}">← All ${course} lessons</a></div>
-      <div class="page-head"><div class="eyebrow">Python ${course} · Lesson ${l.n}</div><h1>${esc(l.title)}</h1>
-        <div class="chips" style="margin-top:12px">${l.topics.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
-      <div class="row" style="margin-bottom:14px">
-        <button class="btn ghost sm" id="copyBtn">Copy code</button>
-        <a class="btn ghost sm" href="${esc(l.file)}" download>Download .py</a>
-        ${l.extra ? `<a class="btn ghost sm" href="${esc(l.extra.url)}" target="_blank" rel="noopener">${esc(l.extra.label)}</a>` : ""}
-        <span class="spacer"></span>
-        ${b ? `<button class="btn cta sm" id="practiceBtn">Practise PCEP block ${l.block}: ${b.short}</button>` : ""}
-      </div>
-      <pre class="code-view"><code class="language-python" id="codeBox">Loading…</code></pre>`;
-    const box = document.getElementById("codeBox");
-    fetch(l.file).then(r => { if (!r.ok) throw new Error(); return r.text(); }).then(t => {
-      box.textContent = t;
-      if (window.Prism) Prism.highlightElement(box);
-      document.getElementById("copyBtn").onclick = () => {
-        navigator.clipboard.writeText(t).then(() => { document.getElementById("copyBtn").textContent = "Copied ✓"; });
-      };
-    }).catch(() => { box.textContent = "The code could not be loaded here. Use the Download button."; });
-    const pb = document.getElementById("practiceBtn");
-    if (pb) pb.onclick = () => startPractice(PCEP.filter(q => q.sec === l.block), `PCEP practice · Block ${l.block}`, "#/pcep");
   }
 
   // ================================================================ EXAM HUBS (Logiscool + self-test)
