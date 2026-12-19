@@ -179,7 +179,7 @@
         ${card("#/pcep", "award", "PCEP Exam Center", `Full PCEP-30-02 mock exams (30 items, 40 minutes), practice by block and a ${PCEP.length}-question bank with explanations.`, "featured")}
         ${card("#/coursebook", "book", "Course Book", "The course book and handouts for the sessions we've covered, as PDFs.")}
         ${card("#/logiscool", "exam", "Logiscool Exam", "35 practice questions on the same ideas as the end of course exam: train with explanations or take the 60-minute simulation.")}
-        ${card("#/selftest", "target", "Self-Test", "The same exam with new code and numbers. Test yourself and see your score.")}
+        ${card("#/selftest", "target", "Self-Test", "Another version with new code and numbers. Test yourself and see your score.")}
       </div>`;
     document.getElementById("saveName").addEventListener("click", () => {
       store.set("name", document.getElementById("nameIn").value.trim()); pageHome();
@@ -218,15 +218,28 @@
     const d = (SITE.coursebook || [])[i];
     if (!d) return pageCoursebook();
     renderNav("coursebook");
+    // phones and touch tablets (Android) can't show a PDF inside the page
+    const touch = window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
     app.innerHTML = `
       <div class="row" style="margin-bottom:16px">
         <a class="btn ghost sm" href="#/coursebook">← Course Book</a>
         <h2 style="margin-left:6px">${esc(d.title)}</h2><span class="spacer"></span>
-        <a class="btn ghost sm" href="${esc(d.file)}" target="_blank" rel="noopener">Open in new tab</a>
-        <a class="btn primary sm" href="${esc(d.file)}" download>Download</a>
+        ${touch ? "" : `<a class="btn ghost sm" href="${esc(d.file)}" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="btn primary sm" href="${esc(d.file)}" download>Download</a>`}
       </div>
+      ${touch ? `
+      <div class="card doc-mobile">
+        <div class="pdf-ico">PDF</div>
+        <h3>${esc(d.title)}</h3>
+        <p class="muted small">${esc(d.desc || "")}</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn primary lg" href="${esc(d.file)}" target="_blank" rel="noopener">Open the PDF</a>
+          <a class="btn ghost lg" href="${esc(d.file)}" download>Download</a>
+        </div>
+        <p class="muted small">The book opens in your phone's PDF viewer.</p>
+      </div>` : `
       <iframe class="viewer" src="${esc(d.file)}" title="${esc(d.title)}"></iframe>
-      <p class="muted small" style="margin-top:8px">If the PDF doesn't show on your phone, use “Open in new tab”.</p>`;
+      <p class="muted small" style="margin-top:8px">If the PDF doesn't show, use “Open in new tab”.</p>`}`;
   }
 
   // ================================================================ EXAM HUBS (Logiscool + self-test)

@@ -193,7 +193,7 @@ Now we make **our own** module, then work with dates and a bit of maths.
 - solve equations with numpy
 
 ## Your own module
-A module is just a `.py` file. A package is a folder of modules (with an `__init__.py` file inside).
+A module is just a `.py` file. A package is a folder of modules (usually with an `__init__.py` file inside).
 
 ```code
 my_project/
