@@ -67,7 +67,7 @@
 
 /* ---- denser layout: code and output side by side, sessions flow on ---- */
 .b431 section.session { page-break-before: auto; margin-top: 22px; }
-.b431 #s1 { page-break-before: always; margin-top: 0; }
+.b431 .intro + .session { page-break-before: always; margin-top: 0; }
 .b431 .shead { break-after: avoid; }
 .b431 .goals, .b431 .lead { break-after: avoid; }
 .b431 .ex { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
@@ -77,3 +77,4 @@
 .b431 h2 { margin-top: 12px; }
 .b431 p { margin-bottom: 6px; }
 .b431 .shead { break-inside: avoid; page-break-inside: avoid; }
+.b431 .ex.wide { grid-template-columns: 1fr; } .b431 .ex.wide .out { border-left: 4px solid var(--yellow); }

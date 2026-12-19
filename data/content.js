@@ -16,6 +16,10 @@ window.SITE = {
     { course: "Python 433", title: "The Python Exception Family Tree", file: "coursebook/Python_Exception_Tree.pdf",
       desc: "One-page handout: the exception hierarchy with examples and the exam rules (Sessions 9 & 11)." },
 
+    { course: "Python 432", title: "Python 432 Course Book, Part 1: Sessions 1-8", file: "coursebook/Python_432_Course_Book_Part_1_Sessions_1-8.pdf",
+      desc: "Functions, recursion, math and random, generators, matrices, list comprehensions, modules and dates, and the Sudoku solver." },
+    { course: "Python 432", title: "Python 432 Course Book, Part 2: Sessions 9-16", file: "coursebook/Python_432_Course_Book_Part_2_Sessions_9-16.pdf",
+      desc: "Number systems and bitwise operators, tuples, text files, CSV and pandas, data cleaning, and the Space fight game with pygame." },
     { course: "Python 432", title: "Python Programming Course Book: Sessions 1-9", file: "coursebook/Python_432_Course_Book_Sessions_1-9.pdf",
       desc: "Functions, recursion, yield, list comprehensions, modules and packages, number systems: explanations, examples and tasks." },
     { course: "Python 432", title: "Advanced Course Book, Part 1: Tuples (Session 10)", file: "coursebook/Python_432_Advanced_Coursebook_1.pdf",

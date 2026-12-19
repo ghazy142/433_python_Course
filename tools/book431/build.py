@@ -13,7 +13,18 @@ import build as base  # noqa: E402
 from build import run, inline, code_html, output_html, parse, FMT  # noqa: E402
 
 ROOT = HERE.parent.parent
-OUT = ROOT / "coursebook" / "Python_431_Course_Book_Sessions_1-16.pdf"
+CFG = {
+    "content_dir": HERE, "files": ["content_a.md", "content_b.md", "content_c.md"],
+    "out": ROOT / "coursebook" / "Python_431_Course_Book_Sessions_1-16.pdf",
+    "short": "Python 431", "book": "Python 431 Course Book",
+    "eyebrow": "Python basics · Sessions 1 – 16",
+    "cover_title": "Python 431<br><span>Course Book</span>",
+    "cover_lead": "print, input, variables, decisions, loops and lists,<br>in short chapters with real outputs, tasks and quick checks.",
+    "cover_code": 'name = input("Your name: ")\nfor session in range(1, 17):\n    learn(session)\nprint(name, "is a Python coder!")',
+    "intro_eyebrow": "Python 431 · Python basics",
+    "pdf_title": "Python 431 Course Book: Sessions 1-16", "subject": "Python 431 - Python basics",
+}
+OUT = None
 WORK = Path(tempfile.mkdtemp(prefix="book431_"))
 base.WORK = WORK
 REPORT = []
@@ -56,7 +67,8 @@ def render_session(s):
                 o, e = run(block, inputs)
                 if e:
                     REPORT.append(f"S{s['n']} shows error -> {e}")
-                out.append(f'<div class="ex"><pre class="code">{code_html(block)}</pre>{output_html(o, e)}</div>')
+                wide = " wide" if " wide" in " " + opts else ""
+                out.append(f'<div class="ex{wide}"><pre class="code">{code_html(block)}</pre>{output_html(o, e)}</div>')
             elif kind == "predict":
                 o, e = run(block)
                 ans = o.rstrip("\n")
@@ -187,8 +199,9 @@ while i <= 5:                print(i)
 </div></div></section>"""
 
 
-def build():
-    md = "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["content_a.md", "content_b.md", "content_c.md"])
+def build(cheat=None):
+    cheat = CHEAT if cheat is None else cheat
+    md = "\n".join((CFG["content_dir"] / f).read_text(encoding="utf-8") for f in CFG["files"])
     sessions = parse(md)
     parts, keys = [], []
     for s in sessions:
@@ -212,7 +225,7 @@ def build():
 
     intro = f"""
 <section class="intro">
-<div class="shead small"><div><div class="sblock">Python 431 · Python basics</div><h1>How to use this book</h1></div></div>
+<div class="shead small"><div><div class="sblock">{CFG["intro_eyebrow"]}</div><h1>How to use this book</h1></div></div>
 <p class="lead">One short chapter for every session. Read it after class, try the examples, and you'll remember everything you learnt.</p>
 <div class="howgrid">
 <div class="how"><div class="hi">1</div><b>Type the code</b><p>Don't just read it: type every example into PyCharm and change it. The dark box shows what it prints.</p></div>
@@ -225,13 +238,13 @@ def build():
 </section>"""
 
     css = (HERE.parent / "book433" / "book.css").read_text(encoding="utf-8") + (HERE / "extra.css").read_text(encoding="utf-8") + FMT.get_style_defs(".code")
-    doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Python 431 Course Book</title><style>{css}</style></head>'
-           f'<body class="b431">{intro}{"".join(parts)}{CHEAT}{"".join(ak)}</body></html>')
-    cover_code = code_html('name = input("Your name: ")\nfor session in range(1, 17):\n    learn(session)\nprint(name, "is a Python coder!")')
+    doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{CFG["book"]}</title><style>{css}</style></head>'
+           f'<body class="b431">{intro}{"".join(parts)}{cheat}{"".join(ak)}</body></html>')
+    cover_code = code_html(CFG["cover_code"])
     cover = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body class="coverbody">
-<div class="cover"><div class="cv-top"><div class="cv-logo">py</div><div>Python 431 · Course Book</div></div>
-<div class="cv-mid"><div class="cv-eyebrow">Python basics · Sessions 1 – 16</div><h1>Python 431<br><span>Course Book</span></h1>
-<p>print, input, variables, decisions, loops and lists,<br>in short chapters with real outputs, tasks and quick checks.</p></div>
+<div class="cover"><div class="cv-top"><div class="cv-logo">py</div><div>{CFG["book"]}</div></div>
+<div class="cv-mid"><div class="cv-eyebrow">{CFG["eyebrow"]}</div><h1>{CFG["cover_title"]}</h1>
+<p>{CFG["cover_lead"]}</p></div>
 <div class="cv-dots">{''.join(f'<i style="background:{c}"></i>' for c in ACCENTS)}</div>
 <div class="cv-code"><pre>{cover_code}</pre></div>
 <div class="cv-bot"><div><b>Prepared by Eng. Mohamed Ghazy</b><br>Senior Trainer</div><div class="cv-bars"><i></i><i></i><i></i><i></i></div></div></div></body></html>"""
@@ -244,7 +257,7 @@ def to_pdf():
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader, PdfWriter
     footer = ('<div style="width:100%;font-family:Inter,sans-serif;font-size:8px;color:#8a93a3;padding:0 14mm;display:flex;justify-content:space-between">'
-              '<span>Python 431 Course Book · Eng. Mohamed Ghazy</span><span class="pageNumber"></span></div>')
+              f'<span>{CFG["book"]} · Eng. Mohamed Ghazy</span><span class="pageNumber"></span></div>')
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
@@ -282,9 +295,9 @@ def to_pdf():
     w = PdfWriter()
     w.append(str(cover_pdf))
     w.append(str(body_pdf))
-    w.add_metadata({"/Title": "Python 431 Course Book: Sessions 1-16", "/Author": "Eng. Mohamed Ghazy", "/Subject": "Python 431 - Python basics"})
-    w.write(str(OUT))
-    print("pages:", len(PdfReader(str(OUT)).pages), "toc:", nums)
+    w.add_metadata({"/Title": CFG["pdf_title"], "/Author": "Eng. Mohamed Ghazy", "/Subject": CFG["subject"]})
+    w.write(str(CFG["out"]))
+    print("pages:", len(PdfReader(str(CFG["out"])).pages), "toc:", nums)
 
 
 if __name__ == "__main__":
@@ -292,4 +305,4 @@ if __name__ == "__main__":
     for line in REPORT:
         print(line)
     to_pdf()
-    print("written", OUT, "work", WORK)
+    print("written", CFG["out"], "work", WORK)
